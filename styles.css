@@ -1,0 +1,152 @@
+/* Importando a fonte Poppins do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+  max-width: 480px; /* para simular formato retrato em desktop */
+  margin: 0 auto;
+  padding: 20px;
+  background: #f9f9f9;
+  color: #222;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Seção sobre mim */
+.sobre-mim {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.sobre-mim img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid green;
+}
+.sobre-mim p {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Escolas - container vertical */
+.escolas {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+/* Cada escola: descrição + imagem alternando lados */
+.escola {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* Texto das escolas */
+.escola .descricao {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 0 15px;
+}
+
+/* Imagem oval inclinada */
+.escola img {
+  width: 140px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50% / 70%; /* oval */
+  border: 2px solid green;
+  transform: rotate(-10deg); /* inclinado para esquerda */
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.escola img:hover {
+  transform: rotate(0deg) scale(1.05); /* animação leve ao passar o mouse */
+}
+
+/* Alternando a posição das imagens e descrições */
+
+/* Para itens ímpares (1º, 3º, ...) descrição à esquerda, imagem à direita */
+.escola:nth-child(odd) {
+  flex-direction: row;
+}
+.escola:nth-child(odd) img {
+  order: 2;
+  transform: rotate(-10deg);
+}
+
+/* Para itens pares (2º, 4º, ...) imagem à esquerda, descrição à direita */
+.escola:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.escola:nth-child(even) img {
+  order: 1;
+  transform: rotate(10deg); /* inclinado para direita */
+}
+
+/* Última seção: futura vida profissional */
+.futuro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.futuro .descricao {
+  flex: 1;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  padding-right: 15px;
+}
+
+/* Imagem quadrada reta na lateral direita */
+.futuro img {
+  width: 150px;
+  height: 150px; /* quadrado perfeito */
+  object-fit: cover;
+  border-radius: 0; /* sem borda arredondada */
+  flex-shrink: 0;
+  border: 2px solid green;
+  transform: none; /* sem inclinação */
+  transition: none; /* sem animação */
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 350px) {
+  .futuro {
+    flex-direction: column !important;
+    align-items: center;
+  }
+  .futuro .descricao {
+    padding-right: 0;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .futuro img {
+    width: 100%;
+    height: auto;
+  }
+}
